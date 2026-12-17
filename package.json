@@ -55,8 +55,7 @@
 		"tsdown": "^0.23.7",
 		"typescript": "~6.0.3",
 		"vite": "^8.4.4",
-		"vitest": "^5.1.2",
-		"wrangler": "^4.173.1"
+		"vitest": "^5.1.2"
 	},
 	"packageManager": "pnpm@12.29.0",
 	"engines": {
