@@ -2,5 +2,6 @@
 	"extends": "@kitschpatrol/typescript-config",
 	"compilerOptions": {
 		"types": ["node"]
-	}
+	},
+	"include": ["**/**.*", ".cloudflare/types"]
 }
