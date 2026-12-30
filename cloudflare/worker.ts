@@ -1,5 +1,8 @@
 import { getTemporalCollisions } from '../src/index'
 
+// Defined in vite.config.ts
+declare const VERSION_INFO: unknown
+
 // Cap caller-controlled search time so a request can't hold the connection
 // open indefinitely — Cloudflare Workers has no wall-clock limit.
 const maxSearchTimeSecondsLimit = 60
@@ -40,13 +43,17 @@ function parseDateParameter(parameters: URLSearchParams, name: string): Date | u
 
 /**
  * Cloudflare Worker serving the collision search API. It runs on the
- * `frontiernerds.com/api/temporal-collisions*` route; requests to any other
- * path under that route pass through to the origin so other handlers can
- * respond.
+ * `frontiernerds.com/api/temporal-collisions*` route, with build info at
+ * `/api/temporal-collisions/version.json`; requests to any other path under
+ * that route pass through to the origin so other handlers can respond.
  */
 export default {
 	async fetch(request: Request): Promise<Response> {
 		const url = new URL(request.url)
+
+		if (url.pathname === '/api/temporal-collisions/version.json') {
+			return Response.json(VERSION_INFO, { headers: { 'cache-control': 'no-store' } })
+		}
 
 		if (url.pathname !== '/api/temporal-collisions') {
 			return fetch(request)
