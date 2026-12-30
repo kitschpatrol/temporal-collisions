@@ -48,6 +48,7 @@
 		"@kitschpatrol/chagent": "^0.8.0",
 		"@kitschpatrol/dict-en-wiktionary": "^1.6.1",
 		"@kitschpatrol/shared-config": "^8.15.0",
+		"@kitschpatrol/unplugin-mtow": "^1.0.0",
 		"@types/node": "~24.13.6",
 		"bumpp": "^12.3.0",
 		"cf": "^1.1.0",

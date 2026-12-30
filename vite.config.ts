@@ -1,4 +1,5 @@
 import { cloudflare } from '@cloudflare/vite-plugin'
+import mtow from '@kitschpatrol/unplugin-mtow/vite'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
@@ -10,5 +11,5 @@ export default defineConfig({
 			},
 		},
 	},
-	plugins: [cloudflare()],
+	plugins: [cloudflare(), mtow({ tier: 'paid' })],
 })
