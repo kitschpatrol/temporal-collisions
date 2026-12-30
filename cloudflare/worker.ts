@@ -44,8 +44,8 @@ function parseDateParameter(parameters: URLSearchParams, name: string): Date | u
 /**
  * Cloudflare Worker serving the collision search API. It runs on the
  * `frontiernerds.com/api/temporal-collisions*` route, with build info at
- * `/api/temporal-collisions/version.json`; requests to any other path under
- * that route pass through to the origin so other handlers can respond.
+ * `/api/temporal-collisions/version.json`. Any other path under that route gets
+ * a 404, since the zone has no origin server to pass requests on to.
  */
 export default {
 	async fetch(request: Request): Promise<Response> {
@@ -56,7 +56,7 @@ export default {
 		}
 
 		if (url.pathname !== '/api/temporal-collisions') {
-			return fetch(request)
+			return new Response('Not found', { status: 404 })
 		}
 
 		const response: Record<string, unknown> = {}
