@@ -105,7 +105,7 @@ function getRoundedTimeKey(dateTaken: string, maxDistanceSeconds: number): strin
 	const roundedSeconds = Math.floor(dateSeconds / maxDistanceSeconds) * maxDistanceSeconds
 
 	// Return a string key (using the rounded timestamp)
-	return roundedSeconds.toString()
+	return String(roundedSeconds)
 }
 
 export async function getTemporalCollisions({
