@@ -32,12 +32,11 @@
 	"scripts": {
 		"build": "tsdown --tsconfig tsconfig.build.json --platform neutral --dts",
 		"clean-deep": "shx rm -f pnpm-lock.yaml && git clean -fdX",
-		"deploy": "cf deploy --secrets-file .env",
 		"dev": "cf dev",
 		"fix": "ksc fix",
 		"init": "op inject -i .template.env -o .env",
 		"lint": "ksc lint",
-		"release": "bumpp --commit 'Release: %s' --all --execute 'chagent'",
+		"release": "bumpp --commit 'Release: %s' --all --execute 'chagent' && cf deploy --secrets-file .env",
 		"test": "vitest run"
 	},
 	"dependencies": {
