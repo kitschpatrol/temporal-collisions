@@ -1,4 +1,4 @@
-Copyright (c) 2009-2026 Eric Mika
+Copyright (c) 2009-2027 Eric Mika
 
 This work is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License.
 
